@@ -1,0 +1,18 @@
+# DSA in JavaScript
+
+Striver's A2Z DSA sheet, solved in JavaScript.
+
+| Step | Topic | Folder |
+| :-- | :-- | :-- |
+| 1 | Learn the Basics | [01. LearnTheBasics](./01.%20LearnTheBasics) |
+
+Step 1 is ported from [SatyamVyas04/Strivers_A2Z_DSA](https://github.com/SatyamVyas04/Strivers_A2Z_DSA)
+(Python), rewritten in idiomatic JavaScript.
+
+## Run the tests
+
+Needs Node 18 or newer.
+
+```bash
+node --test
+```

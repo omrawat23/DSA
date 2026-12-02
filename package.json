@@ -1,0 +1,9 @@
+{
+  "name": "dsa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Striver's A2Z DSA sheet in JavaScript",
+  "scripts": {
+    "test": "node --test"
+  }
+}
