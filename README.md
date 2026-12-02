@@ -5,6 +5,7 @@ Striver's A2Z DSA sheet, solved in JavaScript.
 | Step | Topic | Folder |
 | :-- | :-- | :-- |
 | 1 | Learn the Basics | [01. LearnTheBasics](./01.%20LearnTheBasics) |
+| 2 | Patterns: hashing, two pointers (prefix sums, sliding window next) | [02. Patterns](./02.%20Patterns) |
 
 Step 1 is ported from [SatyamVyas04/Strivers_A2Z_DSA](https://github.com/SatyamVyas04/Strivers_A2Z_DSA)
 (Python), rewritten in idiomatic JavaScript.
