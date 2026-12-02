@@ -10,6 +10,9 @@ Comments marked `JS concept:` point out where JavaScript behaves differently fro
 User I/O, data types, if/else, switch, loops, arrays, strings, functions, pass by value vs pass by reference,
 and the basics of time and space complexity.
 
+**Loops:** every JavaScript loop (`for`, `while`, `do...while`, `for...of`, `for...in`, array methods,
+`break`/`continue`/labels, `for await...of`) has its own file in [1.1. JSLoops](./1.1.%20JSLoops/README.md).
+
 In JavaScript specifically:
 
 - Primitives (`number`, `string`, `boolean`, `bigint`) are copied; objects and arrays are passed by reference.
