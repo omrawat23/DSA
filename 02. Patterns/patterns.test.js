@@ -69,10 +69,19 @@ test("two pointers: opposite ends", () => {
   assert.deepEqual(tp("5. ThreeSum.js").threeSum([-1, 0, 1, 2, -1, -4]), [[-1, -1, 2], [-1, 0, 1]]);
   assert.deepEqual(tp("5. ThreeSum.js").threeSum([0, 0, 0, 0]), [[0, 0, 0]]);
 
-  const { isPalindrome } = tp("7. ValidPalindrome.js");
-  assert.equal(isPalindrome("A man, a plan, a canal: Panama"), true);
-  assert.equal(isPalindrome("race a car"), false);
-  assert.equal(isPalindrome(" "), true);
+  const { isPalindrome, isPalindromeRegex } = tp("7. ValidPalindrome.js");
+  for (const fn of [isPalindrome, isPalindromeRegex]) {
+    assert.equal(fn("A man, a plan, a canal: Panama"), true);
+    assert.equal(fn("race a car"), false);
+    assert.equal(fn(" "), true);
+    assert.equal(fn("0P"), false);
+  }
+
+  assert.deepEqual(tp("4. TwoSumII.js").twoSumSorted([1, 3, 4, 6, 8, 10, 13], 14), [1, 7]);
+
+  const dupes = [0, 0, 1, 1, 2, 2, 3];
+  assert.equal(tp("1. RemoveDuplicates.js").removeDuplicates(dupes), 4);
+  assert.deepEqual(dupes, [0, 1, 2, 3, 2, 2, 3]);
 
   const { trap } = tp("8. TrappingRainWater.js");
   assert.equal(trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]), 6);

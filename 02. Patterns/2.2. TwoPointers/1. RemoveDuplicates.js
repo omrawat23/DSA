@@ -3,10 +3,16 @@
 // and return how many unique values there are.
 //
 // Pattern: same direction
-//   left  -> the last unique value kept
-//   right -> scans ahead for the next new value
+//   left  -> the last unique value kept (also called "slow")
+//   right -> scans ahead for the next new value (also called "fast")
 //
-// (Finished before the saved Gemini session; the chat only says it was done.)
+// My mistake (from the ChatGPT session):
+// - The loop was right, but I forgot to return the count.
+//   left is an index (starts at 0), so the count is left + 1.
+//
+// Example: [0, 0, 1, 1, 2, 2, 3]
+//   returns 4, and nums becomes [0, 1, 2, 3, 2, 2, 3]
+//   Only the first 4 values matter.
 
 // O(n) time, O(1) space.
 function removeDuplicates(nums) {

@@ -1,8 +1,9 @@
 # Overview
 
-Array and string patterns, worked through with a Gemini tutor (session of 2026-12-02,
-"Two-Pointers Algorithm Practice"). Each file exports its functions, keeps the problem link at the bottom,
-and lists **my own mistakes** from the session at the top, so the bugs I actually made stay next to the fix.
+Array and string patterns, worked through with AI tutors: a ChatGPT session ("Two Pointers Patterns",
+problems 1-5 of two pointers) and a Gemini session that continued it ("Two-Pointers Algorithm Practice",
+2026-12-02). Each file exports its functions, keeps the problem link at the bottom,
+and lists **my own mistakes** from the sessions at the top, so the bugs I actually made stay next to the fix.
 
 Every problem follows one chain: **brute force → bottleneck → property → fix.**
 
@@ -32,18 +33,31 @@ Born because: on sorted data, checking every pair ignores what one comparison te
 the left number is useless with every remaining partner.
 Property: each comparison discards one end for good, so each pointer moves at most n times: O(n).
 
+Three kinds of two pointers:
+
+| Kind | Idea | Spot it when | Problems here |
+| :-- | :-- | :-- | :-- |
+| Sort, then two pointers | Sort, fix one element, search the rest with two pointers. "Fix one, search with two." | triplets, combinations, target sum (3Sum, 4Sum) | 15, 16 |
+| Opposite ends | Start at both ends and move inward based on a comparison. | sorted array, pair sum, palindrome, max area, reversing | 167, 125, 11, 42, 977, 881 |
+| Same direction | Both move forward but do different jobs (read/write, slow/fast). | remove duplicates, move zeroes, in-place edits | 26, 283, 75 |
+
+Before coding, ask: can sorting simplify it? Can I start from both ends? Can I use a read/write (slow/fast) pair?
+
+Unsorted array → think hash map. Sorted array → think two pointers.
+
 | # | Problem | Level | Status | File |
 | :-- | :-- | :-- | :-- | :-- |
 | 26 | Remove Duplicates from Sorted Array | E | ✅ | [1. RemoveDuplicates.js](./2.2.%20TwoPointers/1.%20RemoveDuplicates.js) |
 | 283 | Move Zeroes | E | ✅ | [2. MoveZeroes.js](./2.2.%20TwoPointers/2.%20MoveZeroes.js) |
 | 11 | Container With Most Water | M | ✅ | [3. ContainerWithMostWater.js](./2.2.%20TwoPointers/3.%20ContainerWithMostWater.js) |
-| 167 | Two Sum II – Sorted | M | 📝 | [4. TwoSumII.js](./2.2.%20TwoPointers/4.%20TwoSumII.js) |
+| 167 | Two Sum II – Sorted | M | ✅ | [4. TwoSumII.js](./2.2.%20TwoPointers/4.%20TwoSumII.js) |
 | 15 | 3Sum | M | ⏸ parked | [5. ThreeSum.js](./2.2.%20TwoPointers/5.%20ThreeSum.js) |
 | 75 | Sort Colors | M | ✅ | [6. SortColors.js](./2.2.%20TwoPointers/6.%20SortColors.js) |
 | 125 | Valid Palindrome | E | ✅ | [7. ValidPalindrome.js](./2.2.%20TwoPointers/7.%20ValidPalindrome.js) |
 | 42 | Trapping Rain Water | H | 📝 | [8. TrappingRainWater.js](./2.2.%20TwoPointers/8.%20TrappingRainWater.js) |
 | 881 | Boats to Save People | M | ✅ | [9. BoatsToSavePeople.js](./2.2.%20TwoPointers/9.%20BoatsToSavePeople.js) |
 | 977 | Squares of a Sorted Array | E | ✅ | [10. SquaresOfSortedArray.js](./2.2.%20TwoPointers/10.%20SquaresOfSortedArray.js) |
+| 16 | 3Sum Closest | M | ☐ | |
 
 ### 2.3 · Prefix sums (not started)
 
@@ -70,7 +84,11 @@ breaks the rule, shrink it from the left.
 
 - **A `while` condition must depend on something the body changes.** `while (nums.includes(nums[i] + 1))` with
   `current += 1` inside never ends (Longest Consecutive).
-- **Every loop branch must move a pointer.** `boats++` with no `left++`/`right--` loops forever (Boats).
+- **Every loop branch must move a pointer or return.** `boats++` with no `left++`/`right--` loops forever (Boats).
+  Missing the `sum === target` case did the same in Two Sum II.
+- **Return what the problem asks for.** Remove Duplicates wants a count: `left + 1`, not nothing.
+  Two Sum II wants 1-based positions: `[left + 1, right + 1]`.
+- **Skip what you're told to ignore.** Valid Palindrome must skip spaces and punctuation before comparing.
 - **Check the start index.** `right = 1` skipped index 0 (Move Zeroes); `j = 0` let an element pair with itself (Two Sum).
 - **`(map.get(x) || 0) + 1`**, not `map.get(x || 0)`. And store counts when you mean counts, not indices.
 - **Plain objects have no `.has()`**, and `if (obj[x])` treats index 0 as missing.
