@@ -117,3 +117,32 @@ test("prefix sums: range sum query", () => {
     assert.equal(numArray.sumRange(3, 3), -5);
   }
 });
+
+test("prefix sums: subarray sum equals k", () => {
+  const m = load("2.3. PrefixSums/2. SubarraySumEqualsK.js");
+  for (const fn of [m.subarraySum, m.subarraySumBrute]) {
+    assert.equal(fn([1, 1, 1], 2), 2);
+    assert.equal(fn([1, 2, 3], 3), 2);
+    assert.equal(fn([1, -1, 0], 0), 3);
+    assert.equal(fn([5], 5), 1);
+  }
+});
+
+test("prefix sums: product except self", () => {
+  const m = load("2.3. PrefixSums/3. ProductExceptSelf.js");
+  for (const fn of [m.productExceptSelf, m.productExceptSelfBrute]) {
+    assert.deepEqual(fn([1, 2, 3, 4]), [24, 12, 8, 6]);
+    assert.deepEqual(fn([-1, 1, 0, -3, 3]).map((x) => x + 0), [0, 0, 9, 0, 0]);
+    assert.deepEqual(fn([2, 5]), [5, 2]);
+  }
+});
+
+test("prefix sums: contiguous array", () => {
+  const m = load("2.3. PrefixSums/4. ContiguousArray.js");
+  for (const fn of [m.findMaxLength, m.findMaxLengthBrute]) {
+    assert.equal(fn([0, 1]), 2);
+    assert.equal(fn([0, 1, 0]), 2);
+    assert.equal(fn([0, 0, 1, 0, 0, 0, 1, 1]), 6);
+    assert.equal(fn([1, 1, 1]), 0);
+  }
+});

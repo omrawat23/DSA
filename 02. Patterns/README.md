@@ -2,7 +2,7 @@
 
 Array and string patterns, worked through with AI tutors: a ChatGPT session ("Two Pointers Patterns",
 problems 1-5 of two pointers) and a Gemini session that continued it ("Two-Pointers Algorithm Practice",
-2026-12-02, continued 2026-12-03). Each file exports its functions, keeps the problem link at the bottom,
+2026-12-02, continued 2026-12-03 and 2026-12-04). Each file exports its functions, keeps the problem link at the bottom,
 and lists **my own mistakes** from the sessions at the top, so the bugs I actually made stay next to the fix.
 
 Every problem follows one chain: **brute force → bottleneck → property → fix.**
@@ -67,10 +67,14 @@ Property: a range is a difference of two prefixes, so precompute once. With hash
 
 | # | Problem | Level | Status | File |
 | :-- | :-- | :-- | :-- | :-- |
-| 303 | Range Sum Query – Immutable | E | 📝 next | [1. RangeSumQuery.js](./2.3.%20PrefixSums/1.%20RangeSumQuery.js) |
+| 303 | Range Sum Query – Immutable | E | 📝 | [1. RangeSumQuery.js](./2.3.%20PrefixSums/1.%20RangeSumQuery.js) |
+| 560 | Subarray Sum Equals K | M | ✅ | [2. SubarraySumEqualsK.js](./2.3.%20PrefixSums/2.%20SubarraySumEqualsK.js) |
+| 238 | Product of Array Except Self | M | 📝 | [3. ProductExceptSelf.js](./2.3.%20PrefixSums/3.%20ProductExceptSelf.js) |
+| 525 | Contiguous Array | M | 📝 next | [4. ContiguousArray.js](./2.3.%20PrefixSums/4.%20ContiguousArray.js) |
 
-Still to do: 724 Find Pivot Index (E) · 238 Product of Array Except Self (M) ·
-560 Subarray Sum Equals K (M) · 525 Contiguous Array (M) · 974 Subarray Sums Divisible by K (M, optional) ·
+Count of subarrays → store how many times each prefix was seen (560). Longest subarray → store the FIRST index (525).
+
+Still to do: 724 Find Pivot Index (E) · 974 Subarray Sums Divisible by K (M, optional) ·
 304 Range Sum Query 2D (M, optional)
 
 ### 2.4 · Sliding window (not started)
@@ -99,6 +103,7 @@ breaks the rule, shrink it from the left.
 - **`new Array(n).fill([])` shares one array** across every slot. Build each bucket separately.
 - **Map `forEach` is `(value, key)`**, the opposite of how you'd guess.
 - **Strings have no `.sort()`.** `split("")`, sort, `join("")`. And `(a, b) => a - b` on letters gives `NaN` (Valid Anagram).
+- **A `Set` has no `.set(key, value)` / `.get(key)`.** For key → value use `new Map()` (Subarray Sum Equals K).
 - **`===` on two arrays compares objects, not contents.** `["a"] === ["a"]` is false; compare joined strings.
 
 ## Tutor prompt (to continue in any chat)
