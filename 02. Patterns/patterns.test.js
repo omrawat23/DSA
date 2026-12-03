@@ -95,3 +95,25 @@ test("two pointers: opposite ends", () => {
   assert.deepEqual(tp("10. SquaresOfSortedArray.js").sortedSquares([-4, -1, 0, 3, 10]), [0, 1, 9, 16, 100]);
   assert.deepEqual(tp("10. SquaresOfSortedArray.js").sortedSquares([-7, -3, 2, 3, 11]), [4, 9, 9, 49, 121]);
 });
+
+test("hashing: valid anagram", () => {
+  const m = hash("5. ValidAnagram.js");
+  for (const fn of [m.isAnagram, m.isAnagramMap, m.isAnagramSort]) {
+    assert.equal(fn("anagram", "nagaram"), true);
+    assert.equal(fn("rat", "car"), false);
+    assert.equal(fn("aacc", "ccac"), false);
+    assert.equal(fn("", ""), true);
+    assert.equal(fn("ab", "abc"), false);
+  }
+});
+
+test("prefix sums: range sum query", () => {
+  const m = load("2.3. PrefixSums/1. RangeSumQuery.js");
+  for (const Cls of [m.NumArray, m.NumArrayBrute]) {
+    const numArray = new Cls([-2, 0, 3, -5, 2, -1]);
+    assert.equal(numArray.sumRange(0, 2), 1);
+    assert.equal(numArray.sumRange(2, 5), -1);
+    assert.equal(numArray.sumRange(0, 5), -3);
+    assert.equal(numArray.sumRange(3, 3), -5);
+  }
+});

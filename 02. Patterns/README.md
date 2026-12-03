@@ -2,7 +2,7 @@
 
 Array and string patterns, worked through with AI tutors: a ChatGPT session ("Two Pointers Patterns",
 problems 1-5 of two pointers) and a Gemini session that continued it ("Two-Pointers Algorithm Practice",
-2026-12-02). Each file exports its functions, keeps the problem link at the bottom,
+2026-12-02, continued 2026-12-03). Each file exports its functions, keeps the problem link at the bottom,
 and lists **my own mistakes** from the sessions at the top, so the bugs I actually made stay next to the fix.
 
 Every problem follows one chain: **brute force → bottleneck → property → fix.**
@@ -22,8 +22,8 @@ Property: it's a lookup question, so a map answers it in O(1). Trade memory for 
 | 217 | Contains Duplicate | E | ✅ | [2. ContainsDuplicate.js](./2.1.%20Hashing/2.%20ContainsDuplicate.js) |
 | 347 | Top K Frequent Elements | M | ✅ | [3. TopKFrequent.js](./2.1.%20Hashing/3.%20TopKFrequent.js) |
 | 128 | Longest Consecutive Sequence | M | ✅ | [4. LongestConsecutive.js](./2.1.%20Hashing/4.%20LongestConsecutive.js) |
-| 242 | Valid Anagram | E | ☐ next | |
-| 49 | Group Anagrams | M | ☐ | |
+| 242 | Valid Anagram | E | ✅ | [5. ValidAnagram.js](./2.1.%20Hashing/5.%20ValidAnagram.js) |
+| 49 | Group Anagrams | M | ☐ skipped by the tutor | |
 | 36 | Valid Sudoku | M | ☐ | |
 | 380 | Insert Delete GetRandom O(1) | M | ☐ optional | |
 
@@ -59,13 +59,17 @@ Unsorted array → think hash map. Sorted array → think two pointers.
 | 977 | Squares of a Sorted Array | E | ✅ | [10. SquaresOfSortedArray.js](./2.2.%20TwoPointers/10.%20SquaresOfSortedArray.js) |
 | 16 | 3Sum Closest | M | ☐ | |
 
-### 2.3 · Prefix sums (not started)
+### 2.3 · Prefix sums
 
 Born because: each query re-added the same elements; a[5] got summed in hundreds of queries.
 Property: a range is a difference of two prefixes, so precompute once. With hashing it becomes
 "have I seen pref − k?" (pref[j] − pref[i] = k).
 
-303 Range Sum Query – Immutable (E) · 724 Find Pivot Index (E) · 238 Product of Array Except Self (M) ·
+| # | Problem | Level | Status | File |
+| :-- | :-- | :-- | :-- | :-- |
+| 303 | Range Sum Query – Immutable | E | 📝 next | [1. RangeSumQuery.js](./2.3.%20PrefixSums/1.%20RangeSumQuery.js) |
+
+Still to do: 724 Find Pivot Index (E) · 238 Product of Array Except Self (M) ·
 560 Subarray Sum Equals K (M) · 525 Contiguous Array (M) · 974 Subarray Sums Divisible by K (M, optional) ·
 304 Range Sum Query 2D (M, optional)
 
@@ -94,6 +98,8 @@ breaks the rule, shrink it from the left.
 - **Plain objects have no `.has()`**, and `if (obj[x])` treats index 0 as missing.
 - **`new Array(n).fill([])` shares one array** across every slot. Build each bucket separately.
 - **Map `forEach` is `(value, key)`**, the opposite of how you'd guess.
+- **Strings have no `.sort()`.** `split("")`, sort, `join("")`. And `(a, b) => a - b` on letters gives `NaN` (Valid Anagram).
+- **`===` on two arrays compares objects, not contents.** `["a"] === ["a"]` is false; compare joined strings.
 
 ## Tutor prompt (to continue in any chat)
 
