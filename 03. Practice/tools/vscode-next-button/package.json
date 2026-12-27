@@ -1,0 +1,44 @@
+{
+  "name": "dsa-next-button",
+  "displayName": "DSA Next Button",
+  "description": "Previous and Next buttons that move the solution and your attempt together",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "dsa.previous", "title": "Previous problem", "category": "DSA", "icon": "$(arrow-left)" },
+      { "command": "dsa.next", "title": "Next problem", "category": "DSA", "icon": "$(arrow-right)" }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "dsa.previous",
+          "group": "navigation@-101",
+          "when": "resourcePath =~ /03\\. Practice.(attempts.)?[0-9]+\\.[0-9]+\\. /"
+        },
+        {
+          "command": "dsa.next",
+          "group": "navigation@-100",
+          "when": "resourcePath =~ /03\\. Practice.(attempts.)?[0-9]+\\.[0-9]+\\. /"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "dsa.previous",
+        "key": "alt+p",
+        "when": "resourcePath =~ /03\\. Practice.(attempts.)?[0-9]+\\.[0-9]+\\. /"
+      },
+      {
+        "command": "dsa.next",
+        "key": "alt+n",
+        "when": "resourcePath =~ /03\\. Practice.(attempts.)?[0-9]+\\.[0-9]+\\. /"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+{
+  // Show the Previous / Next buttons on both panes, not only the active one
+  "workbench.editor.alwaysShowEditorActions": true
+}

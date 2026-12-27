@@ -4,6 +4,8 @@
   "private": true,
   "description": "Striver's A2Z DSA sheet in JavaScript",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "dry": "node \"03. Practice/tools/dry-run.js\"",
+    "check": "node \"03. Practice/tools/check.js\""
   }
 }
